@@ -172,7 +172,7 @@ impl<I: i2c::Address + i2c::ReadWrite> DdcCommandRaw for I2cDdc<I> {
             return Err(Error::Ddc(ErrorCode::Invalid("Expected DDC/CI length bit".into())))
         }
 
-        if full_len < len + 2 {
+        if full_len < len + 3 {
             return Err(Error::Ddc(ErrorCode::InvalidLength))
         }
 
